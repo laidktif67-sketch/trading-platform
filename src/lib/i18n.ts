@@ -3,8 +3,8 @@ export type Locale = "ar" | "en";
 export const messages = {
   ar: {
     nav: ["الرئيسية", "المميزات", "طريقة العمل", "الأسعار", "الأكاديمية"],
-    login: "تسجيل الدخول",
-    getStarted: "ابدأ مجانًا",
+    login: "دخول الأعضاء قريبًا",
+    getStarted: "انضم قريبًا",
     eyebrow: "ذكاء السوق. وضوح القرار.",
     heroTitle: "رؤيتك للذهب،",
     heroAccent: "بقرار أكثر ذكاءً.",
@@ -64,8 +64,8 @@ export const messages = {
   },
   en: {
     nav: ["Home", "Features", "How it works", "Pricing", "Academy"],
-    login: "Log in",
-    getStarted: "Get started",
+    login: "Member access soon",
+    getStarted: "Join soon",
     eyebrow: "Market intelligence. Clearer decisions.",
     heroTitle: "See gold clearly,",
     heroAccent: "decide with confidence.",
