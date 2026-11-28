@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import {
-  ArrowDownLeft, ArrowLeft, ArrowRight, ArrowUpRight, BarChart3, BookOpen,
-  Check, ChevronDown, CircleHelp, Globe2, GraduationCap, Menu, MessageCircle,
+  ArrowDownLeft, ArrowLeft, ArrowUpRight, BarChart3,
+  Check, ChevronDown, CircleHelp, Globe2, GraduationCap, Menu,
   Moon, ShieldCheck, Sparkles, Sun, TrendingUp, X, Zap,
 } from "lucide-react";
 import { messages, type Locale } from "@/lib/i18n";
@@ -35,7 +35,7 @@ export default function Home() {
     <main className={light ? "site light" : "site"} dir={isAr ? "rtl" : "ltr"}>
       <header className="topbar">
         <a className="brand" href="#home" aria-label="Gold Insight home">
-          <span className="brand-mark"><TrendingUp size={25} strokeWidth={2.5} /></span>
+          <span className="brand-mark"><TrendingUp size={23} strokeWidth={1.8} /></span>
           <span><strong>GOLD INSIGHT</strong><small>Trade smarter. See clearer.</small></span>
         </a>
         <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={t.menu}>
@@ -82,7 +82,7 @@ export default function Home() {
             </svg>
           </div>
           <div className="visual-bottom"><span>{t.marketLabel}</span><strong> XAUUSD </strong><span className="visual-chip">Preview</span></div>
-          <div className="floating-note"><span className="note-icon"><Sparkles size={17} /></span><span><b>{isAr ? "رؤية أوضح للسوق" : "A clearer market view"}</b><small>{isAr ? "تحليل وإشارات في مساحة واحدة" : "Analysis and signals in one place"}</small></span></div>
+          <div className="floating-note"><span className="note-icon"><Sparkles size={16} strokeWidth={1.8} /></span><span><b>{isAr ? "رؤية أوضح للسوق" : "A clearer market view"}</b><small>{isAr ? "تحليل وإشارات في مساحة واحدة" : "Analysis and signals in one place"}</small></span></div>
           <div className="gold-orbit" />
         </div>
       </section>
@@ -102,7 +102,7 @@ export default function Home() {
           {features.map((feature) => {
             const Icon = feature.icon;
             return <article className="feature-card" key={feature.number}>
-              <div className="feature-card-top"><span className="feature-icon"><Icon size={22} /></span><span className="feature-number">{feature.number}</span></div>
+              <div className="feature-card-top"><span className="feature-icon"><Icon size={21} strokeWidth={1.8} /></span><span className="feature-number">{feature.number}</span></div>
               <h3>{t[feature.title]}</h3><p>{t[feature.text]}</p>
               <span className="card-arrow"><ArrowLeft size={16} /></span>
             </article>;
@@ -118,7 +118,7 @@ export default function Home() {
           {[t.step1Title, t.step2Title, t.step3Title].map((title, i) => (
             <article className="step-card" key={title}>
               <span className="step-index">0{i + 1}</span>
-              <div className="step-icon">{i === 0 ? <TrendingUp /> : i === 1 ? <BarChart3 /> : <ArrowUpRight />}</div>
+              <div className="step-icon">{i === 0 ? <TrendingUp size={23} strokeWidth={1.8} /> : i === 1 ? <BarChart3 size={23} strokeWidth={1.8} /> : <ArrowUpRight size={23} strokeWidth={1.8} />}</div>
               <h3>{title}</h3><p>{[t.step1Text, t.step2Text, t.step3Text][i]}</p>
             </article>
           ))}
