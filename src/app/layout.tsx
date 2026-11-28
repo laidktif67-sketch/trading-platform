@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Gold Insight | Smarter Gold Market Analysis",
+  title: "Gold Insight | Gold Market Intelligence",
   description:
-    "Gold market analysis, trading signals, AI assistance, and trading education in one platform.",
+    "Gold market insights, structured trading signals, AI assistance, and trading education.",
 };
 
 export default function RootLayout({
