@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import {
-  ArrowDownLeft, ArrowLeft, ArrowUpRight, BarChart3,
+  Activity, ArrowDownLeft, ArrowLeft, ArrowUpRight, BarChart3, BrainCircuit,
   Check, ChevronDown, CircleHelp, Globe2, GraduationCap, Menu,
   Moon, ShieldCheck, Sparkles, Sun, TrendingUp, X, Zap,
 } from "lucide-react";
@@ -107,6 +107,58 @@ export default function Home() {
               <span className="card-arrow"><ArrowLeft size={16} /></span>
             </article>;
           })}
+        </div>
+      </section>
+
+      <section className="section-wrap section-block signals-section" id="signals">
+        <div className="section-heading">
+          <div className="eyebrow">{t.signalsEyebrow}</div>
+          <h2>{t.signalsTitle}</h2>
+          <p>{t.signalsText}</p>
+        </div>
+        <div className="signal-layout">
+          <article className="signal-card">
+            <div className="signal-card-head"><span className="signal-symbol"><Activity size={19} /></span><span className="signal-state">{t.signalStatus}</span></div>
+            <div className="signal-market"><strong>XAUUSD</strong><span>{isAr ? "سيناريو تعليمي" : "Educational scenario"}</span></div>
+            <div className="signal-direction"><span>{isAr ? "سيناريو صاعد افتراضي" : "Hypothetical bullish scenario"}</span><b>↗</b></div>
+            <div className="signal-levels">
+              <div><small>{t.signalEntry}</small><strong>— — —</strong></div>
+              <div><small>{t.signalInvalidation}</small><strong>— — —</strong></div>
+              <div><small>{t.signalTargets}</small><strong>— — —</strong></div>
+            </div>
+            <p className="signal-disclaimer">{isAr ? "لا توجد أسعار أو توصيات فعلية في هذه المعاينة." : "No actual prices or trading recommendations are shown in this preview."}</p>
+          </article>
+          <div className="signal-benefits">
+            <div><span>01</span><div><b>{isAr ? "سبب واضح" : "Clear rationale"}</b><p>{isAr ? "كل فكرة يجب أن تشرح السياق الفني الذي تستند إليه." : "Every idea should explain the technical context behind it."}</p></div></div>
+            <div><span>02</span><div><b>{isAr ? "مستوى إبطال محدد" : "Defined invalidation"}</b><p>{isAr ? "اعرف متى تصبح الفكرة غير صالحة بدل التمسك بها." : "Know when a setup is no longer valid instead of holding on."}</p></div></div>
+            <div><span>03</span><div><b>{isAr ? "مراجعة قبل النشر" : "Reviewed before publishing"}</b><p>{isAr ? "الإشارات الآلية تمر بموافقة الإدارة قبل ظهورها للمستخدمين." : "Automated ideas require admin approval before users can see them."}</p></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-wrap section-block intelligence-section">
+        <div className="intelligence-panel">
+          <div className="intelligence-copy">
+            <div className="eyebrow"><BrainCircuit size={16} />{t.intelligenceEyebrow}</div>
+            <h2>{t.intelligenceTitle}</h2>
+            <p>{t.intelligenceText}</p>
+          </div>
+          <div className="assistant-preview">
+            <div className="assistant-top"><span><i /> GOLD INSIGHT AI</span><small>{isAr ? "معاينة للمساعد" : "Assistant preview"}</small></div>
+            <div className="assistant-message user-message">{t.intelligencePrompt}</div>
+            <div className="assistant-message ai-message"><span className="ai-avatar"><Sparkles size={15}/></span><p>{t.intelligenceAnswer}</p></div>
+            <div className="assistant-input"><span>{isAr ? "اكتب سؤالك هنا..." : "Type your question..."}</span><span className="assistant-send"><ArrowUpRight size={16}/></span></div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-wrap section-block risk-section">
+        <div className="risk-heading">
+          <span className="risk-icon"><ShieldCheck size={23}/></span>
+          <div><div className="eyebrow">{t.riskEyebrow}</div><h2>{t.riskTitle}</h2><p>{t.riskText}</p></div>
+        </div>
+        <div className="risk-points">
+          {[t.riskPoint1,t.riskPoint2,t.riskPoint3].map((point,index)=><div key={point}><span>0{index+1}</span><Check size={17}/><b>{point}</b></div>)}
         </div>
       </section>
 
