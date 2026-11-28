@@ -155,7 +155,7 @@ export default function Home() {
       </section>
 
       <section className="section-wrap cta-section" id="signup">
-        <div className="cta-glow" /><div><div className="eyebrow">{isAr?"ابدأ رحلتك":"Start your journey"}</div><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><a className="button" href="mailto:hello@goldinsight.example">{t.getStarted}<ArrowLeft size={17}/></a>
+        <div className="cta-glow" /><div><div className="eyebrow">{isAr?"ابدأ رحلتك":"Start your journey"}</div><h2>{t.ctaTitle}</h2><p>{t.ctaText}</p></div><a className="button" href="#pricing">{t.getStarted}<ArrowLeft size={17}/></a>
       </section>
 
       <footer className="footer section-wrap">
