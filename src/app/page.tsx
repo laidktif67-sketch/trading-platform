@@ -21,6 +21,7 @@ export default function Home() {
   const [locale, setLocale] = useState<Locale>("ar");
   const [light, setLight] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const t = messages[locale];
   const isAr = locale === "ar";
 
@@ -38,10 +39,10 @@ export default function Home() {
           <span className="brand-mark"><TrendingUp size={23} strokeWidth={1.8} /></span>
           <span><strong>GOLD INSIGHT</strong><small>Trade smarter. See clearer.</small></span>
         </a>
-        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={t.menu}>
+        <button className="mobile-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label={t.menu} aria-expanded={menuOpen} aria-controls="primary-navigation">
           {menuOpen ? <X /> : <Menu />}
         </button>
-        <nav className={menuOpen ? "nav open" : "nav"}>
+        <nav id="primary-navigation" className={menuOpen ? "nav open" : "nav"}>
           {t.nav.map((item, index) => (
             <a key={item} href={["#home", "#features", "#how", "#pricing", "#academy"][index]} onClick={() => setMenuOpen(false)}>{item}</a>
           ))}
@@ -202,7 +203,17 @@ export default function Home() {
       <section className="section-wrap faq-section section-block">
         <div className="section-heading"><div className="eyebrow">{t.faqEyebrow}</div><h2>{t.faqTitle}</h2></div>
         <div className="faq-list">
-          {[[t.faqQ1,t.faqA1],[t.faqQ2,t.faqA2],[t.faqQ3,t.faqA3]].map(([q,a])=><article className="faq-item" key={q}><CircleHelp size={19}/><div><h3>{q}</h3><p>{a}</p></div></article>)}
+          {[[t.faqQ1,t.faqA1],[t.faqQ2,t.faqA2],[t.faqQ3,t.faqA3]].map(([q,a], index)=>(
+            <article className={openFaq === index ? "faq-item expanded" : "faq-item"} key={q}>
+              <CircleHelp size={19} aria-hidden="true"/>
+              <div className="faq-content">
+                <button className="faq-question" type="button" aria-expanded={openFaq === index} onClick={() => setOpenFaq(openFaq === index ? null : index)}>
+                  <span>{q}</span><ChevronDown size={17} />
+                </button>
+                {openFaq === index && <p>{a}</p>}
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 
